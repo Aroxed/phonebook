@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<script type="module">
+  import {PhoneBookItem} from './phonebook_item_model.js';
+  import {PhoneBookItemView} from './phonebook_item_view.js';
+  document.addEventListener('DOMContentLoaded', () => {
+    const phoneBookItem1 = new PhoneBookItem('Alice', '123-456-2890', 'alice@server.com');
+    const phoneBookItemView = new PhoneBookItemView(phoneBookItem1);
+    const phonebook_item_html = phoneBookItemView.render();
+    console.log(phonebook_item_html);
+    document.getElementById('phonebook-entry').innerHTML = phonebook_item_html;
+
+    const phoneBookItem2 = new PhoneBookItem('Bob', '999-999-9999', 'bob@server.com');
+    const phoneBookItemView2 = new PhoneBookItemView(phoneBookItem2);
+    const phonebook_item_html2 = phoneBookItemView2.render();   
+    console.log(phonebook_item_html2);
+    document.getElementById('phonebook-entry').innerHTML += phonebook_item_html2
+  });
+  document.getElementById('phonebook-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    document.getElementById('error-message').innerText = '';
+    
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const newPhoneBookItem = new PhoneBookItem(name, phone, email);
+    if (newPhoneBookItem.validate() === false) {
+      document.getElementById('error-message').innerText = 
+        'Invalid input. Please check your entries.';
+      return;
+    }
+    const newPhoneBookItemView = new PhoneBookItemView(newPhoneBookItem);
+    const newPhonebookItemHtml = newPhoneBookItemView.render();
+    document.getElementById('phonebook-entry').innerHTML += newPhonebookItemHtml;
+    document.getElementById('phonebook-form').reset();
+  });
+</script>
+<body>
+  <div id="app">
+    <h1>Phone Book</h1>
+    <div id="phonebook-entry">
+      <!-- Phone book entry will be rendered here -->
+    </div>
+    <form id="phonebook-form">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="text" id="phone" placeholder="Phone Number" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <button type="submit">Add Entry</button>
+      <p id="error-message" style="color: red;"></p>
+    </form>   
+  </div>
+</body>
+</html>
